@@ -1,0 +1,70 @@
+{
+  "rating_hist": [
+    {
+      "value": 1,
+      "count": 1706
+    },
+    {
+      "value": 2,
+      "count": 2071
+    },
+    {
+      "value": 3,
+      "count": 2096
+    },
+    {
+      "value": 4,
+      "count": 2106
+    },
+    {
+      "value": 5,
+      "count": 2021
+    }
+  ],
+  "corr_user_vs_rating": 0.008114170237860627,
+  "duplicate_pairs": 403,
+  "n_ratings": 10000,
+  "n_users": 300,
+  "location_issues": [
+    {
+      "value": "Lampung, Sumatera Selatan",
+      "issue": "Label provinsi pada teks lokasi tidak konsisten",
+      "count": 20
+    }
+  ],
+  "time_minutes_missing": 232,
+  "empty_columns": [
+    {
+      "name": "Unnamed: 11",
+      "type": "all_empty",
+      "count": 437
+    },
+    {
+      "name": "Unnamed: 12",
+      "type": "duplicate_of_place_id",
+      "count": 437
+    }
+  ],
+  "decisions": [
+    {
+      "file": "tourism_with_id.csv",
+      "used": true,
+      "reason": "Data utama untuk analisis harga-rating, DNA kota, dan pencarian deskripsi."
+    },
+    {
+      "file": "tourism_rating.csv",
+      "used": false,
+      "reason": "Hanya untuk audit. Sebaran rating hampir merata, korelasi rata-rata rating pengguna dengan Rating destinasi mendekati nol, dan terdapat pasangan ganda."
+    },
+    {
+      "file": "user.csv",
+      "used": false,
+      "reason": "Tidak digunakan pada analisis produk; atribut umur dan lokasi per pengguna tidak ditampilkan."
+    },
+    {
+      "file": "package_tourism.csv",
+      "used": false,
+      "reason": "Di luar ruang lingkup metrik dan pencarian JejakNilai."
+    }
+  ]
+}

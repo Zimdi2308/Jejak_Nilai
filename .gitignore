@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.pnpm-store/
+.vercel/
+*.log
+__pycache__/
+# User-level interaction/profile CSVs stay local; only aggregate audit output is public.
+data/raw/user.csv
+data/raw/tourism_rating.csv
+
+# Dependencies & build
+node_modules/
+.pnpm-store/
+dist/
+
+# Playwright artifacts
+playwright-report/
+test-results/
+
+# Secrets & env
+.env
+.env.*
+!.env.example
+
+# Optional: data audit/raw & dokumen luar proyek
+data/processed/audit.json
+PRD*
+Roadmap*

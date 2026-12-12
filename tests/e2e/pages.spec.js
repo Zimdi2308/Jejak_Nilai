@@ -1,0 +1,143 @@
+import { mkdirSync } from 'node:fs'
+import path from 'node:path'
+import { expect, test } from '@playwright/test'
+
+const routes = [
+  {
+    slug: 'beranda',
+    path: '/',
+    nav: 'Beranda',
+    heading: /Temukan Nilai di\s*Balik Setiap Destinasi\./,
+    keyElement: { role: 'heading', name: 'Tiga cara membaca katalog wisata' },
+  },
+  {
+    slug: 'nilai',
+    path: '/nilai',
+    nav: 'Nilai',
+    heading: 'Mahal belum tentu lebih memuaskan.',
+    keyElement: { role: 'heading', name: 'Harga tiket dan rating' },
+  },
+  {
+    slug: 'dna-kota',
+    path: '/dna',
+    nav: 'DNA Kota',
+    heading: 'Setiap kota punya komposisi wisata yang berbeda.',
+    keyElement: { role: 'heading', name: 'Komposisi kategori per kota' },
+  },
+  {
+    slug: 'cari',
+    path: '/cari',
+    nav: 'Cari',
+    heading: 'Cari suasana, temukan jejaknya.',
+    keyElement: { role: 'textbox', name: 'Cari destinasi dari deskripsi' },
+  },
+  {
+    slug: 'audit',
+    path: '/audit',
+    nav: 'Audit',
+    heading: 'Tidak semua kolom layak menjadi dasar keputusan.',
+    keyElement: { role: 'heading', name: 'Sebaran rating pengguna' },
+  },
+  {
+    slug: 'tentang-data',
+    path: '/data',
+    nav: 'Tentang Data',
+    heading: 'Jejak angka, sumber, dan batasannya.',
+    keyElement: { role: 'heading', name: 'Indonesia Tourism Destination' },
+  },
+]
+
+async function openRoute(page, route) {
+  const url = `http://localhost:5173/#${route.path}`
+  await page.goto(url, { waitUntil: 'domcontentloaded' })
+  await expect(page).toHaveURL(url)
+}
+
+async function saveRouteScreenshot(page, route) {
+  const screenshotDirectory = path.join(process.cwd(), 'test-results', 'screenshots')
+  mkdirSync(screenshotDirectory, { recursive: true })
+  await page.screenshot({
+    path: path.join(screenshotDirectory, `${route.slug}.png`),
+    fullPage: true,
+  })
+}
+
+for (const route of routes) {
+  test(`${route.nav}: loads, shows key content, and is not blank`, async ({ page }, testInfo) => {
+    const javascriptErrors = []
+    const consoleErrors = []
+    const resourceErrors = []
+    page.on('pageerror', (error) => javascriptErrors.push(error.message))
+    page.on('console', (message) => {
+      if (message.type() !== 'error') return
+      if (message.text().startsWith('Failed to load resource:')) resourceErrors.push(message.text())
+      else consoleErrors.push(message.text())
+    })
+    page.on('requestfailed', (request) => resourceErrors.push(`${request.url()} · ${request.failure()?.errorText || 'request failed'}`))
+
+    try {
+      await openRoute(page, route)
+      await expect(page.locator('#root').getByRole('main')).toBeVisible()
+      await expect(page.locator('#root').getByRole('heading', { level: 1 })).toHaveText(route.heading)
+      await expect(page.getByRole('navigation', { name: 'Navigasi utama' })).toBeVisible()
+      await expect(page.getByRole(route.keyElement.role, { name: route.keyElement.name })).toBeVisible()
+      await expect(page.locator('#root')).not.toBeEmpty()
+    } finally {
+      await saveRouteScreenshot(page, route)
+    }
+
+    expect(javascriptErrors, 'uncaught JavaScript errors').toEqual([])
+    expect(consoleErrors, 'JavaScript console.error messages').toEqual([])
+    if (resourceErrors.length) {
+      await testInfo.attach('resource-errors.json', {
+        body: JSON.stringify(resourceErrors, null, 2),
+        contentType: 'application/json',
+      })
+    }
+  })
+}
+
+test('navigates through all six hash routes using the actual navbar', async ({ page }) => {
+  const javascriptErrors = []
+  page.on('pageerror', (error) => javascriptErrors.push(error.message))
+  await openRoute(page, routes[0])
+
+  const navigation = page.getByRole('navigation', { name: 'Navigasi utama' })
+  for (const route of routes.slice(1)) {
+    await navigation.getByRole('link', { name: route.nav, exact: true }).click()
+    await expect(page).toHaveURL(`http://localhost:5173/#${route.path}`)
+    await expect(page.locator('#root').getByRole('heading', { level: 1 })).toHaveText(route.heading)
+  }
+
+  expect(javascriptErrors, 'uncaught JavaScript errors while navigating').toEqual([])
+})
+
+test('captures JavaScript console errors across all six routes', async ({ page }) => {
+  let currentRoute = 'Beranda'
+  const javascriptErrors = []
+  const consoleErrors = []
+  const resourceErrors = []
+  page.on('pageerror', (error) => javascriptErrors.push(`${currentRoute}: ${error.message}`))
+  page.on('console', (message) => {
+    if (message.type() !== 'error') return
+    const error = `${currentRoute}: ${message.text()}`
+    if (message.text().startsWith('Failed to load resource:')) resourceErrors.push(error)
+    else consoleErrors.push(error)
+  })
+  page.on('requestfailed', (request) => resourceErrors.push(`${currentRoute}: ${request.url()} · ${request.failure()?.errorText || 'request failed'}`))
+
+  for (const route of routes) {
+    currentRoute = route.nav
+    await openRoute(page, route)
+    await expect(page.locator('#root').getByRole('heading', { level: 1 })).toBeVisible()
+  }
+
+  expect(javascriptErrors, 'uncaught JavaScript errors by route').toEqual([])
+  expect(consoleErrors, 'JavaScript console.error messages by route').toEqual([])
+  if (resourceErrors.length) {
+    await test.info().attach('resource-errors.json', {
+      body: JSON.stringify(resourceErrors, null, 2),
+      contentType: 'application/json',
+    })
+  }
+})
