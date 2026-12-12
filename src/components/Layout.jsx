@@ -23,7 +23,7 @@ export default function Layout({ children, meta }) {
       <header className="site-header">
         <div className="masthead-top">
           <Link to="/" className="masthead-brand" aria-label="JejakNilai, beranda">
-            <img className="brand-logo-icon" src="/brand/jejaknilai-icon.svg" alt="" />
+            <img className="brand-logo-icon" src={`${import.meta.env.BASE_URL}brand/jejaknilai-icon.svg`} alt="" />
             <span className="brand-copy"><strong>JejakNilai</strong><small>Catatan data perjalanan Nusantara</small></span>
           </Link>
           <div className="masthead-note"><span>ARSIP WISATA INDONESIA</span><i /> <b>EDISI 01</b><span className="masthead-date">SNAPSHOT · {snapshotYear}</span></div>

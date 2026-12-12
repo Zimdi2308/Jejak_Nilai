@@ -47,8 +47,10 @@ const routes = [
   },
 ]
 
+const baseUrl = 'http://localhost:5173/Jejak_Nilai/'
+
 async function openRoute(page, route) {
-  const url = `http://localhost:5173/#${route.path}`
+  const url = `${baseUrl}#${route.path}`
   await page.goto(url, { waitUntil: 'domcontentloaded' })
   await expect(page).toHaveURL(url)
 }
@@ -80,6 +82,10 @@ for (const route of routes) {
       await expect(page.locator('#root').getByRole('main')).toBeVisible()
       await expect(page.locator('#root').getByRole('heading', { level: 1 })).toHaveText(route.heading)
       await expect(page.getByRole('navigation', { name: 'Navigasi utama' })).toBeVisible()
+      const brandLogo = page.locator('.brand-logo-icon')
+      await expect(brandLogo).toBeVisible()
+      await expect(brandLogo).toHaveJSProperty('complete', true)
+      expect(await brandLogo.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0)
       await expect(page.getByRole(route.keyElement.role, { name: route.keyElement.name })).toBeVisible()
       await expect(page.locator('#root')).not.toBeEmpty()
     } finally {
@@ -105,7 +111,7 @@ test('navigates through all six hash routes using the actual navbar', async ({ p
   const navigation = page.getByRole('navigation', { name: 'Navigasi utama' })
   for (const route of routes.slice(1)) {
     await navigation.getByRole('link', { name: route.nav, exact: true }).click()
-    await expect(page).toHaveURL(`http://localhost:5173/#${route.path}`)
+    await expect(page).toHaveURL(`${baseUrl}#${route.path}`)
     await expect(page.locator('#root').getByRole('heading', { level: 1 })).toHaveText(route.heading)
   }
 
