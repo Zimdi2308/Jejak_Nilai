@@ -1,17 +1,18 @@
 export const categoryColors = {
-  'Taman Hiburan': '#287A62',
-  Budaya: '#4F7666',
-  'Cagar Alam': '#173F35',
-  Bahari: '#829D94',
-  'Tempat Ibadah': '#A7C4B0',
-  'Pusat Perbelanjaan': '#78827C',
+  'Taman Hiburan': '#E0475F',
+  Budaya: '#6A47B8',
+  'Cagar Alam': '#2E8B57',
+  Bahari: '#2479C2',
+  'Tempat Ibadah': '#D99A12',
+  'Pusat Perbelanjaan': '#8A8D9F',
 }
 
+// Ordinal: gratis disorot kuning karcis, lalu makin mahal makin gelap.
 export const tierColors = {
-  Gratis: '#173F35',
-  Murah: '#287A62',
-  Sedang: '#829D94',
-  Mahal: '#78827C',
+  Gratis: '#E9B52E',
+  Murah: '#8E98DE',
+  Sedang: '#4A55B0',
+  Mahal: '#1E2361',
 }
 
 export const money = (value) => value == null

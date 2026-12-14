@@ -1,8 +1,8 @@
 import { ArrowDownRight, ArrowUpRight, Info } from 'lucide-react'
 import { categoryColors } from '../utils.js'
 
-export function PageHeader({ eyebrow, title, question, action }) {
-  return <div className="page-header"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p className="page-question">{question}</p></div>{action && <div className="page-action">{action}</div>}</div>
+export function PageHeader({title,question}) {
+  return <header className="lead"><h1>{title}</h1><p>{question}</p></header>
 }
 
 export function MetricCard({ label, value, hint, icon: Icon, tone = 'sage' }) {

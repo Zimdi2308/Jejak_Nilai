@@ -35,3 +35,7 @@ Dataset bersumber dari [Indonesia Tourism Destination oleh A_Prabowo di Kaggle](
 - `scripts/` dan `data/` berisi pipeline analisis serta data masukan dan hasil olahan.
 
 Website menggunakan React Router `HashRouter`, memuat JSON statis dari hosting yang sama, dan tidak memerlukan backend, database, login, atau layanan API. Pencarian dan filter berjalan di browser. Fotografi hero berasal dari Wikimedia Commons; atribusi dan lisensi ditautkan di halaman Beranda.
+
+## AI & Coding Dashboard Challenge 2026
+
+[Paket pengumpulan versi 14 Desember 2026](pengumpulan/README.md) · [Demo](pengumpulan/DEMO.mp4) · [Tampilan](pengumpulan/TAMPILAN.md)

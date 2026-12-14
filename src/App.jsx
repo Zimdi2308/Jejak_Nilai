@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AlertTriangle, LoaderCircle, RotateCw } from 'lucide-react'
 import Layout from './components/Layout.jsx'
@@ -8,6 +8,8 @@ import DNA from './pages/DNA.jsx'
 import Search from './pages/Search.jsx'
 import Audit from './pages/Audit.jsx'
 import Data from './pages/Data.jsx'
+
+const Planner = lazy(() => import('./pages/Planner.jsx'))
 
 const files = ['meta', 'destinations', 'value', 'dna', 'search_index', 'audit']
 
@@ -45,6 +47,7 @@ function DataGate() {
   return <Layout meta={data.meta}>
     <Routes>
       <Route path="/" element={<Home data={data} />} />
+      <Route path="/rute" element={<Suspense fallback={<p>Memuat perencana perjalanan…</p>}><Planner data={data}/></Suspense>} />
       <Route path="/nilai" element={<Value data={data} />} />
       <Route path="/dna" element={<DNA data={data} />} />
       <Route path="/cari" element={<Search data={data} />} />

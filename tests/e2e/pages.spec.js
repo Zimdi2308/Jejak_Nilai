@@ -6,43 +6,43 @@ const routes = [
   {
     slug: 'beranda',
     path: '/',
-    nav: 'Beranda',
-    heading: /Temukan Nilai di\s*Balik Setiap Destinasi\./,
-    keyElement: { role: 'heading', name: 'Tiga cara membaca katalog wisata' },
+    nav: 'Peta',
+    heading: 'Jelajahi Jawa',
+    keyElement: { role: 'combobox', name: 'Kota tujuan' },
   },
   {
     slug: 'nilai',
     path: '/nilai',
-    nav: 'Nilai',
-    heading: 'Mahal belum tentu lebih memuaskan.',
+    nav: 'Harga tiket',
+    heading: 'Berapa harga tiket yang sepadan?',
     keyElement: { role: 'heading', name: 'Harga tiket dan rating' },
   },
   {
     slug: 'dna-kota',
     path: '/dna',
-    nav: 'DNA Kota',
-    heading: 'Setiap kota punya komposisi wisata yang berbeda.',
+    nav: 'Bandingkan kota',
+    heading: 'Wisata apa yang khas di tiap kota?',
     keyElement: { role: 'heading', name: 'Komposisi kategori per kota' },
   },
   {
     slug: 'cari',
     path: '/cari',
     nav: 'Cari',
-    heading: 'Cari suasana, temukan jejaknya.',
-    keyElement: { role: 'textbox', name: 'Cari destinasi dari deskripsi' },
+    heading: 'Cari tempat wisata',
+    keyElement: { role: 'textbox', name: 'Cari tempat wisata' },
   },
   {
     slug: 'audit',
     path: '/audit',
-    nav: 'Audit',
-    heading: 'Tidak semua kolom layak menjadi dasar keputusan.',
+    nav: 'Kualitas data',
+    heading: 'Seberapa lengkap datanya?',
     keyElement: { role: 'heading', name: 'Sebaran rating pengguna' },
   },
   {
     slug: 'tentang-data',
     path: '/data',
-    nav: 'Tentang Data',
-    heading: 'Jejak angka, sumber, dan batasannya.',
+    nav: 'Sumber',
+    heading: 'Dari mana angkanya?',
     keyElement: { role: 'heading', name: 'Indonesia Tourism Destination' },
   },
 ]
@@ -146,4 +146,22 @@ test('captures JavaScript console errors across all six routes', async ({ page }
       contentType: 'application/json',
     })
   }
+})
+
+test('Cari dapat membuka Monas, menyaring tiket gratis dan memulihkan hasil', async ({page})=>{
+  await openRoute(page,routes[3])
+  const input=page.getByRole('textbox',{name:'Cari tempat wisata'})
+  await input.fill('Monas')
+  await input.press('Enter')
+  await page.locator('.places button').first().click()
+  await expect(page.getByRole('dialog')).toContainText('Monumen Nasional')
+  await page.getByRole('button',{name:'Tutup',exact:true}).click()
+  await input.fill('pantai di Yogyakarta')
+  await page.getByRole('button',{name:'Cari',exact:true}).click()
+  await expect(page.locator('.places button').first()).toContainText('Yogyakarta')
+  await page.getByLabel('Harga tiket',{exact:true}).selectOption('0')
+  await input.fill('zzzzzzzz')
+  await expect(page.locator('.places button')).toHaveCount(0)
+  await page.getByText('Hapus semua filter').click()
+  await expect(page.locator('.places button')).toHaveCount(9)
 })

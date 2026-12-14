@@ -1,0 +1,504 @@
+.atlas {
+  --forest: #103839;
+  --emerald: #08645c;
+  --cream: #f4f7f5;
+  --line: #d6e2dd;
+  background: var(--cream);
+  color: var(--forest);
+  min-height: 100dvh;
+  font-family: Figtree, system-ui, sans-serif;
+}
+.atlas .main-frame {
+  max-width: 1350px;
+  padding-block: 24px;
+}
+.mast,
+.mast nav,
+.mast a,
+.wordmark,
+.go,
+.picks,
+.result-line,
+.credits,
+.itinerary,
+.places span,
+.places small,
+.places b,
+.map-tools {
+  display: flex;
+  align-items: center;
+}
+.mast {
+  background: #092f33;
+  color: white;
+  justify-content: space-between;
+  padding: 14px max(4%, calc((100% - 1280px) / 2));
+  gap: 12px;
+}
+.mast a {
+  gap: 7px;
+  padding: 11px 13px;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 24px;
+}
+.mast .wordmark {
+  font:
+    800 25px 'Bricolage Grotesque',
+    system-ui;
+  letter-spacing: -1px;
+  padding: 0;
+}
+.mast .brand-logo-icon {
+  width: 36px;
+  height: 36px;
+  filter: brightness(0) invert(1);
+}
+.mast nav a:hover,
+.map-tools button:hover {
+  background: #ffffff22;
+}
+.mast a[aria-current='page'] {
+  background: #cbf5cb;
+  color: #103839;
+}
+.island {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: 32px;
+  background: radial-gradient(ellipse at 50% 55%, #1d7475, #0b474e 56%, #082e37);
+  color: white;
+}
+.island:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#c4ffe40b 1px, transparent 1px),
+    linear-gradient(90deg, #c4ffe40b 1px, transparent 1px);
+  background-size: 52px 52px;
+  z-index: -1;
+}
+.island-head h1,
+.lead h1 {
+  font:
+    800 clamp(37px, 4.6vw, 68px)/1.05 'Bricolage Grotesque',
+    system-ui;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.island-head p,
+.lead p {
+  font-size: 17px;
+  line-height: 1.5;
+  margin-top: 9px;
+  color: #ceeaeb;
+}
+.java-map {
+  height: clamp(320px, 28vw, 430px);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.java-map canvas {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 15px 12px #001c2877);
+}
+.geo-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, calc(-100% - 23px));
+  font-size: 15px;
+  font-weight: 700;
+  background: #fffef2;
+  color: #0b393e;
+  padding: 7px 14px;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px #001b3066;
+  transition: background 0.2s;
+}
+.geo-pin:not([style]) {
+  visibility: hidden;
+}
+.geo-pin:after,
+.geo-pin:before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  background: inherit;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 23px;
+}
+.geo-pin:before {
+  top: calc(100% + 18px);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #12373550;
+}
+.pin-Bandung,
+.pin-Yogyakarta {
+  transform: translate(-50%, 23px);
+}
+.pin-Bandung:after,
+.pin-Yogyakarta:after {
+  top: -23px;
+}
+.pin-Bandung:before,
+.pin-Yogyakarta:before {
+  top: -28px;
+}
+.geo-pin[aria-pressed='true'],
+.geo-pin:hover,
+.go {
+  background: #ffbb68;
+  color: #172e29;
+}
+.map-tools {
+  position: absolute;
+  bottom: 12px;
+  right: 0;
+  gap: 6px;
+}
+.map-tools button {
+  padding: 11px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+}
+.map-tools button:disabled {
+  opacity: 0.4;
+}
+.itinerary {
+  background: white;
+  color: #153734;
+  border-radius: 16px;
+  gap: 20px;
+  padding: 16px 20px;
+  max-width: 840px;
+  margin: auto;
+}
+.itinerary label {
+  flex: 1;
+  font-size: 13px;
+  color: #536d68;
+  font-weight: 600;
+}
+.itinerary select {
+  display: block;
+  width: 100%;
+  color: #103839;
+  font-size: 18px;
+  font-weight: 700;
+  background: white;
+}
+.go {
+  padding: 15px 22px;
+  border-radius: 12px;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 750;
+}
+.go:hover {
+  background: #ffce91;
+}
+.result-line,
+.credits {
+  justify-content: space-between;
+  gap: 10px;
+  margin: 32px 0 18px;
+  flex-wrap: wrap;
+}
+.result-line h2 {
+  font:
+    750 clamp(24px, 3vw, 34px)/1.15 'Bricolage Grotesque',
+    system-ui;
+  letter-spacing: -0.04em;
+}
+.result-line span,
+.credits {
+  font-size: 14px;
+  color: #486761;
+}
+.places {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.places button {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+  text-align: left;
+  padding: 21px;
+  transition: transform 0.2s;
+}
+.places button:hover {
+  border-color: #448778;
+  transform: translateY(-3px);
+}
+.places small,
+.places span {
+  justify-content: space-between;
+  font-size: 14px;
+  color: #486761;
+}
+.places strong {
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.places span {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--emerald);
+}
+.places b {
+  gap: 5px;
+  color: var(--forest);
+}
+.more {
+  display: block;
+  margin: 24px auto;
+  border: 1px solid #87aaa1;
+  border-radius: 28px;
+  padding: 12px 18px;
+}
+.lead {
+  color: #fff;
+  background: linear-gradient(115deg, #0a343b, #12615d);
+  border-radius: 22px;
+  margin-bottom: 20px;
+  padding: clamp(22px, 4vw, 52px);
+}
+.lead h1 {
+  font-size: clamp(32px, 4vw, 54px);
+}
+.finder {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 10px;
+}
+.finder :is(select, input) {
+  background: white;
+  font-size: 16px;
+  border: 1px solid #aecbc0;
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+.picks {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.picks button,
+.atlas .filter-chip {
+  background: white;
+  border: 1px solid #c1d5cf;
+  border-radius: 22px;
+  padding: 8px 14px;
+  color: #284d48;
+  font-size: 14px;
+}
+.atlas .filter-chip.selected,
+.picks button:hover {
+  color: white;
+  background: #10544f;
+  border-color: #10544f;
+}
+.result-line button,
+.summary-strip a,
+.credits a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.summary-strip {
+  background: #def1e7;
+  padding: 20px 24px;
+  border-radius: 15px;
+  margin: 18px 0;
+  line-height: 1.55;
+}
+.summary-strip strong {
+  font-size: 19px;
+}
+.city-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 18px;
+}
+.technical {
+  margin-bottom: 18px;
+}
+.technical summary {
+  cursor: pointer;
+  font-weight: 700;
+  margin: 12px 0;
+}
+.atlas .panel {
+  padding: 22px;
+  border-radius: 19px;
+  box-shadow: none;
+}
+.atlas .panel-heading h2 {
+  font-size: 21px;
+}
+.atlas
+  :is(
+    .panel-heading p,
+    .insight-box p,
+    .modal-description,
+    .caveat-list li,
+    .method-list p,
+    .decision-list p
+  ) {
+  font-size: 15px;
+  color: #485e5a;
+  line-height: 1.6;
+}
+.atlas .source-hero {
+  background: #0e4b48;
+}
+.atlas .source-hero :is(h2, p, a, strong, span, b) {
+  color: white;
+}
+.atlas .place-modal {
+  border-radius: 22px;
+}
+@media (max-width: 1000px) {
+  .mast {
+    flex-direction: column;
+  }
+  .mast nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .finder {
+    grid-template-columns: 1fr 1fr;
+  }
+  .finder input,
+  .finder button {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 740px) {
+  .mast {
+    padding: 12px 8px;
+    gap: 9px;
+  }
+  .mast nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    gap: 3px;
+  }
+  .mast nav a {
+    padding: 8px 1px;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .mast nav svg {
+    display: none;
+  }
+  .atlas .main-frame {
+    padding: 14px;
+  }
+  .island {
+    padding: 20px 12px;
+    border-radius: 18px;
+  }
+  .island-head p,
+  .lead p {
+    font-size: 15px;
+  }
+  .java-map {
+    height: 222px;
+  }
+  .geo-pin {
+    padding: 6px 7px;
+    font-size: 12px;
+  }
+  .map-tools {
+    bottom: 5px;
+  }
+  .map-tools button {
+    padding: 8px;
+  }
+  .itinerary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 13px;
+    gap: 13px 6px;
+  }
+  .itinerary select {
+    font-size: 16px;
+    min-width: 0;
+  }
+  .itinerary label {
+    min-width: 0;
+  }
+  .itinerary .go {
+    grid-column: 1/-1;
+    padding: 11px;
+  }
+  .places {
+    grid-template-columns: 1fr;
+  }
+  .atlas .panel {
+    padding: 14px;
+  }
+  .finder select {
+    padding: 12px 5px;
+    font-size: 14px;
+  }
+  .city-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .summary-strip {
+    padding: 14px;
+  }
+}
+.atlas .city-choice {
+  font-size: 14px;
+  border-radius: 22px;
+  padding: 9px 13px;
+}
+.atlas .city-choice.selected {
+  background: #10544f;
+  color: white;
+  border-color: #10544f;
+}
+.atlas .city-choice.selected span {
+  color: #e4ffec;
+}
+.atlas .result-line:focus {
+  outline: none;
+}
+.atlas .source-hero .source-link {
+  color: #fff;
+  background: transparent;
+  text-decoration: underline;
+}
+.atlas .source-dates {
+  background: transparent;
+}
+@media (max-width: 360px) {
+  .geo-pin {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+}
